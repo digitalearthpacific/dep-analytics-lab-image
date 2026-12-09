@@ -117,7 +117,7 @@ dependencies:
   - sarsen
   - satpy
   - scikit-image
-  - scikit-learn
+  - scikit-learn =1.7.2
   - scipy
   - seaborn
   - sparse
@@ -142,3 +142,33 @@ dependencies:
   - xpublish
   - xrft
   - zarr
+
+  # Security upgrades
+  - aiohttp >=3.14.4
+  - anyio >=4.14.2
+  - awscrt
+  - azure-core >=1.38.0
+  - ca-certificates
+  - certifi >=2026.10.18
+  - cffi
+  - cryptography >=48.0.1
+  - dnspython >=2.9.2
+  - geopandas-base >=1.1.2
+  - gitpython >=3.2.1
+  - mako >=1.3.12
+  - mistune >=3.3.4
+  - msal
+  - oauthlib
+  - openssl >=3.5.2,<4.0a0
+  - orjson >=3.11.6
+  - pyasn1 >=0.6.5
+  - pyjwt >=2.14.0
+  - pyopenssl >=26.0.0
+  - python-multipart >=0.0.30
+  - requests >=2.32.5
+  - soupsieve >=2.8.4
+  - tornado >=6.5.9
+  - ujson >=5.12.1
+  - urllib3
+  - wheel >=0.46.2
+  - yarl
