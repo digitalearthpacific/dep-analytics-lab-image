@@ -9,8 +9,11 @@ dependencies:
   - jedi-language-server
 
   # CUSTOM STUFF FROM MSPC
-  - python =3.11
-  - pangeo-dask >=2025.02.14
+  - python >=3.11.13,<3.12
+  - pangeo-dask =2026.01.21
+  - dask >=2026.1.1
+  - dask-core >=2026.1.1
+  - distributed >=2026.1.1
   - dask-labextension =7.0.0
   - ipywidgets =8.1.2
   - jupyter-server-proxy =4.1.4
@@ -21,6 +24,8 @@ dependencies:
   # OTHER STUFF
   - pip>=20
   - adlfs
+  - affine>=3.0.0
+  - antimeridian<0.4.5
   - awscli
   - azure-data-tables
   - boto3
@@ -29,17 +34,17 @@ dependencies:
   - cchardet # workaround https://github.com/Azure/azure-sdk-for-python/issues/21516
   - cfgrib>=0.9.9.1
   - ciso
-  - click
+  - click>=8.3,<9
   - contextily
   - dask-cloudprovider
   - dask-kubernetes
-  - datacube-compute
+  - datacube-compute>=0.1.0
   - azure-cli-core # technically too old: https://github.com/conda-forge/azure-cli-core-feedstock/pull/15
   - msrestazure
   - azure-identity
   - dask-geopandas
   - dask-ml
-  - datacube
+  - datacube>=1.9.19
   - datashader
   - descartes
   - eccodes>=2.24.2
@@ -53,6 +58,7 @@ dependencies:
   - gcsfs
   - geocube
   - geogif
+  - geomad
   - geopandas>=0.11.0
   - geoviews-core
   - gsw
@@ -73,7 +79,7 @@ dependencies:
   - jupyterlab-geojson
   - jupyterlab-git
   - leafmap>=0.7.6
-  - libgdal-jp2openjpeg
+  - libgdal-jp2openjpeg>=3.11
   - lonboard
   - lz4
   - matplotlib-base
@@ -85,10 +91,11 @@ dependencies:
   - numcodecs
   - numexpr=*=mkl* # https://github.com/conda-forge/numexpr-feedstock/issues/38#issuecomment-2366841133
   - numpy
-  - obstore
-  - odc-algo
-  - odc-geo
-  - odc-stac>=0.3.2
+  - obstore>=0.12,<0.13
+  - odc-algo>=1.2,<2
+  - odc-geo>=0.5,<0.6
+  - odc-loader>=0.6.4
+  - odc-stac>=0.5,<0.6
   - pandas>=2.0.0
   - panel
   - papermill
@@ -102,12 +109,12 @@ dependencies:
   - pydap
   - pyepsg
   - pystac-client>=0.5.0
-  - pystac>=1.1.0
+  - pystac>=1.16,<2
   - python-blosc
   - python-gist
   - python-graphviz
   - python-pdal>=3.1.2
-  - rasterio>=1.3.0
+  - rasterio>=1.4.4,<1.5
   - rechunker
   - rich
   - rio-cogeo
@@ -121,6 +128,7 @@ dependencies:
   - scipy
   - seaborn
   - sparse
+  - sqlite>=3.50
   - stac-vrt
   - stac-geoparquet
   - stackstac>=0.4.2
