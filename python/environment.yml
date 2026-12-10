@@ -8,43 +8,55 @@ dependencies:
   # Code formatter and stuff
   - jedi-language-server
 
+  # Data science & JupyterLab plugins
+  - gh
+  - gh-scoped-creds
+  - git-lfs
+  - ipympl
+  - jupyter-archive >=3.5.1
+  - jupyterlab-lsp >=5.3.0
+  - jupyterlab-myst >=2.7.0
+  - jupyterlab_execute_time >=3.2.0
+  - python-lsp-ruff
+  - ruff
+  - duckdb-cli
+  - jupyterlab-nvdashboard
+  - libgdal-arrow-parquet
+  - libgdal-netcdf
+  - uv
+
   # CUSTOM STUFF FROM MSPC
-  - python >=3.11.13,<3.12
-  - pangeo-dask =2026.01.21
-  - dask >=2026.1.1
-  - dask-core >=2026.1.1
-  - distributed >=2026.1.1
-  - dask-labextension =7.0.0
-  - ipywidgets =8.1.2
-  - jupyter-server-proxy =4.1.4
-  - jupyterhub-singleuser =4.1.4
-  - jupyterlab =4.1.5
-  - nbgitpuller =1.2.1
+  - python =3.13
+  - pangeo-dask >=2026.10.08
+  - dask-labextension >=7.0.0
+  - ipywidgets >=8.1.9
+  - jupyter-server-proxy >=4.6.0
+  - jupyterhub-singleuser =5.5.*
+  - jupyterlab >=4.6.2,<4.7
+  - jupyter_server >=2.21.0,<3
+  - notebook >=7.5.6,<8
+  - nbconvert >=7.17.2
+  - nbgitpuller >=1.3.0
 
   # OTHER STUFF
   - pip>=20
   - adlfs
-  - affine>=3.0.0
-  - antimeridian<0.4.5
   - awscli
   - azure-data-tables
   - boto3
   - bottleneck
   - cartopy
-  - cchardet # workaround https://github.com/Azure/azure-sdk-for-python/issues/21516
   - cfgrib>=0.9.9.1
   - ciso
-  - click>=8.3,<9
+  - click
   - contextily
   - dask-cloudprovider
   - dask-kubernetes
-  - datacube-compute>=0.1.0
-  - azure-cli-core # technically too old: https://github.com/conda-forge/azure-cli-core-feedstock/pull/15
-  - msrestazure
+  - datacube-compute
   - azure-identity
   - dask-geopandas
   - dask-ml
-  - datacube>=1.9.19
+  - datacube <1.10
   - datashader
   - descartes
   - eccodes>=2.24.2
@@ -57,8 +69,6 @@ dependencies:
   - fsspec
   - gcsfs
   - geocube
-  - geogif
-  - geomad
   - geopandas>=0.11.0
   - geoviews-core
   - gsw
@@ -71,15 +81,13 @@ dependencies:
   - intake-geopandas
   - intake-xarray
   - ipyleaflet
-  - ipywidgets
   - jupyter-panel-proxy
   - jupyter-resource-usage
-  - jupyter-server-proxy
   - jupyterlab_code_formatter
   - jupyterlab-geojson
-  - jupyterlab-git
+  - jupyterlab-git >=0.54.0
   - leafmap>=0.7.6
-  - libgdal-jp2openjpeg>=3.11
+  - libgdal-jp2openjpeg
   - lonboard
   - lz4
   - matplotlib-base
@@ -91,35 +99,35 @@ dependencies:
   - numcodecs
   - numexpr=*=mkl* # https://github.com/conda-forge/numexpr-feedstock/issues/38#issuecomment-2366841133
   - numpy
-  - obstore>=0.12,<0.13
-  - odc-algo>=1.2,<2
-  - odc-geo>=0.5,<0.6
-  - odc-loader>=0.6.4
-  - odc-stac>=0.5,<0.6
-  - pandas>=2.0.0
+  - obstore
+  - geomad >=1.0.0
+  - odc-algo >=1.2.0
+  - odc-geo
+  - odc-stac>=0.3.2
+  - pandas>=3.1,<4
   - panel
   - papermill
   - parcels
   - pangeo-forge-recipes
   - pint
   - planetary-computer>=0.4.6
-  - prefect
   - pyarrow
   - pycamhd
   - pydap
   - pyepsg
   - pystac-client>=0.5.0
-  - pystac>=1.16,<2
+  - pystac>=1.1.0
   - python-blosc
   - python-gist
   - python-graphviz
   - python-pdal>=3.1.2
-  - rasterio>=1.4.4,<1.5
+  - rasterio>=1.3.0
   - rechunker
   - rich
   - rio-cogeo
   - rio-tiler
   - rioxarray
+  - rustac >=0.9.5,<0.10
   - s3fs>0.5
   - sarsen
   - satpy
@@ -128,55 +136,20 @@ dependencies:
   - scipy
   - seaborn
   - sparse
-  - sqlite>=3.50
   - stac-vrt
   - stac-geoparquet
-  - stackstac>=0.4.2
   - tiledb-py
   - voila
   - xarray-sentinel
   - xarray-spatial>=0.2.9
-  - xarray>=2023.4.2
+  - xarray>=2026.9
   - xarrayutils
-  - xcape
   - xclim>=0.43.0
-  - xcube
   - xesmf
   - xgcm
   - xmip
   - xhistogram
-  - xlayers
   - xmitgcm
   - xpublish
   - xrft
   - zarr
-
-  # Security upgrades
-  - aiohttp >=3.14.4
-  - anyio >=4.14.2
-  - awscrt
-  - azure-core >=1.38.0
-  - ca-certificates
-  - certifi >=2026.10.18
-  - cffi
-  - cryptography >=48.0.1
-  - dnspython >=2.9.2
-  - geopandas-base >=1.1.2
-  - gitpython >=3.2.1
-  - mako >=1.3.12
-  - mistune >=3.3.4
-  - msal
-  - oauthlib
-  - openssl >=3.5.2,<4.0a0
-  - orjson >=3.11.6
-  - pyasn1 >=0.6.5
-  - pyjwt >=2.14.0
-  - pyopenssl >=26.0.0
-  - python-multipart >=0.0.30
-  - requests >=2.32.5
-  - soupsieve >=2.8.4
-  - tornado >=6.5.9
-  - ujson >=5.12.1
-  - urllib3
-  - wheel >=0.46.2
-  - yarl
