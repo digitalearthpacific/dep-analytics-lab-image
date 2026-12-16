@@ -1,4 +1,4 @@
-FROM pangeo/base-image:2026.12.03
+FROM pangeo/base-image:2026.12.03 AS base
 
 USER root
 
@@ -16,6 +16,8 @@ RUN code-server --install-extension ms-python.python && \
 # avoids botocore>=1.44 vs aiobotocore<1.43.118 conflict)
 RUN ${NB_PYTHON_PREFIX}/bin/pip install --no-cache-dir --no-deps \
     depacific-tools==0.6.5
+
+FROM base AS pytorch
 
 # Install PyTorch with CUDA 12.9 wheels (works on CUDA 12/13 GPU nodes and falls back to CPU)
 RUN ${NB_PYTHON_PREFIX}/bin/pip install --no-cache-dir \
